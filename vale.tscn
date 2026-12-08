@@ -1,0 +1,148 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/Vale do Sol.glb" id="1"]
+[ext_resource type="Terrain3DAssets" path="res://terrain/materiais.tres" id="2"]
+[ext_resource type="Terrain3DMaterial" path="res://terrain/superficie.tres" id="3"]
+[ext_resource type="Script" path="res://vale.gd" id="4"]
+[ext_resource type="Script" path="res://mundo_anime.gd" id="5"]
+
+[ext_resource type="PackedScene" path="res://terrain/seixos_do_prado.tscn" id="6"]
+
+[ext_resource type="PackedScene" path="res://vilarejo/ruas_e_construcoes.tscn" id="7"]
+[ext_resource type="Texture2D" path="res://vilarejo/mapa.png" id="8"]
+
+[sub_resource type="BoxShape3D" id="House"]
+size = Vector3(6.53, 3.2, 4.8)
+
+[sub_resource type="BoxShape3D" id="GateLeft"]
+size = Vector3(4.26, 0.93, 0.16)
+
+[sub_resource type="BoxShape3D" id="GateRight"]
+size = Vector3(5.54, 0.93, 0.16)
+
+[sub_resource type="BoxShape3D" id="FenceSide"]
+size = Vector3(0.16, 0.93, 8.6)
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.27
+height = 1.68
+
+[node name="ValeDoSol" type="Node3D"]
+script = ExtResource("4")
+
+[node name="Vista" type="Camera3D" parent="."]
+position = Vector3(57, 46, 78)
+current = true
+fov = 49.0
+far = 420.0
+
+[node name="Relevo" type="Terrain3D" parent="."]
+region_size = 256
+vertex_spacing = 0.5
+data_directory = "res://terrain"
+assets = ExtResource("2")
+material = ExtResource("3")
+collision_mode = 3
+free_editor_textures = false
+
+[node name="MundoAnime" type="Node3D" parent="." node_paths=PackedStringArray("terreno_terrain3d")]
+script = ExtResource("5")
+terreno_terrain3d = NodePath("../Relevo")
+
+[node name="AmbienteAnime" type="WorldEnvironment" parent="MundoAnime"]
+
+[node name="SolAnime" type="DirectionalLight3D" parent="MundoAnime"]
+directional_shadow_max_distance = 182.0
+
+[node name="Vilarejo" parent="." instance=ExtResource("7")]
+
+[node name="CenarioBlender" parent="." instance=ExtResource("1")]
+
+[node name="SeixosDoPrado" parent="." instance=ExtResource("6")]
+position = Vector3(6.8, 0.0, 8.4)
+
+[node name="SeixosDoPomar" parent="." instance=ExtResource("6")]
+position = Vector3(-7.5, 0.0, -1.0)
+
+[node name="ColisoesDaCasa" type="StaticBody3D" parent="."]
+
+[node name="Casa" type="CollisionShape3D" parent="ColisoesDaCasa"]
+position = Vector3(0, 1.59, -1)
+shape = SubResource("House")
+
+[node name="FrenteEsquerda" type="CollisionShape3D" parent="ColisoesDaCasa"]
+position = Vector3(-3.72, 0.43, 4.18)
+shape = SubResource("GateLeft")
+
+[node name="FrenteDireita" type="CollisionShape3D" parent="ColisoesDaCasa"]
+position = Vector3(2.48, 0.43, 4.18)
+shape = SubResource("GateRight")
+
+[node name="Lateral" type="CollisionShape3D" parent="ColisoesDaCasa"]
+position = Vector3(5.2, 0.43, -0.28)
+shape = SubResource("FenceSide")
+
+[node name="LateralEsquerda" type="CollisionShape3D" parent="ColisoesDaCasa"]
+position = Vector3(-5.8, 0.43, 0.26)
+shape = SubResource("FenceSide")
+scale = Vector3(1, 1, 0.90)
+
+[node name="Explorador" type="CharacterBody3D" parent="."]
+position = Vector3(0.4, 1.0, 9.8)
+floor_snap_length = 0.38
+
+[node name="Capsula" type="CollisionShape3D" parent="Explorador"]
+position = Vector3(0, 0.84, 0)
+shape = SubResource("Capsule")
+
+[node name="Olhos" type="Camera3D" parent="Explorador"]
+position = Vector3(0, 1.57, 0)
+fov = 76.0
+far = 420.0
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Controles" type="Label" parent="Interface"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -56.0
+offset_right = 450.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.11, 0.08, 0.88)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Tab  Explorar o vale"
+
+[node name="Mapa" type="ColorRect" parent="Interface"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.029, 0.065, 0.049, 0.92)
+
+[node name="Imagem" type="TextureRect" parent="Interface/Mapa"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = -20.0
+offset_bottom = -40.0
+mouse_filter = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fechar" type="Label" parent="Interface/Mapa"]
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -37.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+text = "M ou Esc  ·  Fechar mapa"

@@ -1,0 +1,71 @@
+[gd_resource type="Terrain3DAssets" load_steps=21 format=3]
+
+[ext_resource type="Shader" path="res://terrain/grama.gdshader" id="1_6wreg"]
+[ext_resource type="Texture2D" path="res://assets/grama/folha.png" id="2_jmd0f"]
+[ext_resource type="PackedScene" path="res://assets/grama/touceira.glb" id="3_o3sdu"]
+[ext_resource type="Texture2D" path="res://terrain/41-albedo.res" id="4_tfxr3"]
+[ext_resource type="Texture2D" path="res://terrain/41-normal.res" id="5_64xbx"]
+[ext_resource type="Texture2D" path="res://terrain/44-albedo.res" id="6_huh17"]
+[ext_resource type="Texture2D" path="res://terrain/44-normal.res" id="7_cqpev"]
+[ext_resource type="Texture2D" path="res://terrain/88-albedo.res" id="8_icg21"]
+[ext_resource type="Texture2D" path="res://terrain/88-normal.res" id="9_es2ie"]
+[ext_resource type="Texture2D" path="res://terrain/63-albedo.res" id="10_g56t3"]
+[ext_resource type="Texture2D" path="res://terrain/63-normal.res" id="11_g3wby"]
+[ext_resource type="Texture2D" path="res://terrain/72-albedo.res" id="12_kcqt3"]
+[ext_resource type="Texture2D" path="res://terrain/72-normal.res" id="13_sn4xy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pnxkj"]
+render_priority = 0
+shader = ExtResource("1_6wreg")
+shader_parameter/folha = ExtResource("2_jmd0f")
+shader_parameter/vento = 0.019
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_wye8j"]
+name = "Patch of Grass"
+scene_file = ExtResource("3_o3sdu")
+density = 10.0
+material_override = SubResource("ShaderMaterial_pnxkj")
+last_lod = 2
+last_shadow_lod = 2
+lod0_range = 10.0
+lod1_range = 24.0
+lod2_range = 42.0
+fade_margin = 3.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_785vq"]
+name = "Prado"
+albedo_color = Color(0.93, 0.95, 0.88, 1)
+albedo_texture = ExtResource("4_tfxr3")
+normal_texture = ExtResource("5_64xbx")
+uv_scale = 0.2
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_6vy4f"]
+name = "Terra batida"
+id = 1
+albedo_texture = ExtResource("6_huh17")
+normal_texture = ExtResource("7_cqpev")
+uv_scale = 0.32
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_qs05t"]
+name = "Rocha da serra"
+id = 2
+albedo_texture = ExtResource("8_icg21")
+normal_texture = ExtResource("9_es2ie")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_fo5rw"]
+name = "Barranco ocre"
+id = 3
+albedo_texture = ExtResource("10_g56t3")
+normal_texture = ExtResource("11_g3wby")
+uv_scale = 0.16
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_bvtmn"]
+name = "Margem úmida"
+id = 4
+albedo_texture = ExtResource("12_kcqt3")
+normal_texture = ExtResource("13_sn4xy")
+uv_scale = 0.28
+
+[resource]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_wye8j")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_785vq"), SubResource("Terrain3DTextureAsset_6vy4f"), SubResource("Terrain3DTextureAsset_qs05t"), SubResource("Terrain3DTextureAsset_fo5rw"), SubResource("Terrain3DTextureAsset_bvtmn")])
