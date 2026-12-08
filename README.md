@@ -14,6 +14,10 @@ O shader de água aplicado ao rio está em `river_water.gdshader`. A cena princi
 
 Esta é a versão recuperada do arquivo **Vale do Sol - Vilarejo lavouras** fornecido na conversa, com a correção da água. Ela ainda não contém as adições posteriores de Charmander e ciclo de dia e noite. Algumas texturas externas de árvores não estavam no ZIP original; veja `LEIA-ME.md` para detalhes.
 
+## Diretrizes do criador
+
+Este é um projeto de estudo do criador alefe7z. As solicitações dele orientam o desenvolvimento. Leia [DIRETRIZES_DO_PROJETO.md](DIRETRIZES_DO_PROJETO.md) antes de editar.
+
 ## Créditos e arquivos
 
 Os modelos e texturas incluídos vêm dos arquivos que o autor enviou para este protótipo. Os plugins em `addons/` mantêm suas próprias licenças. Veja `LEIA-ME.md` para a estrutura do projeto.
