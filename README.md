@@ -2,6 +2,10 @@
 
 Protótipo editável em Godot 4.7.2 do vilarejo Vale do Sol, com Terrain3D, casas, floresta, lavouras e rio animado.
 
+**[Jogar no navegador](https://alefe7z.github.io/Monster-place/)** · [Baixar ou clonar o projeto editável](https://github.com/alefe7z/Monster-place)
+
+A versão Web foi exportada no Godot 4.7.2 com o plugin Terrain3D. O primeiro carregamento baixa os recursos do cenário e pode demorar. Use **Tab** para explorar, **WASD** para andar e **M** para abrir o mapa.
+
 ![Captura atual do vilarejo](docs/vilarejo.png)
 
 ## Abrir no Godot
