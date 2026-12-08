@@ -2,6 +2,8 @@
 
 Protótipo editável em Godot 4.7.2 do vilarejo Vale do Sol, com Terrain3D, casas, floresta, lavouras e rio animado.
 
+![Captura atual do vilarejo](docs/vilarejo.png)
+
 ## Abrir no Godot
 
 1. Clone ou baixe este repositório.
