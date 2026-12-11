@@ -63,3 +63,14 @@ O shader descobre quanto cada ponto está acima do chão pelo mapa `vegetacao/al
 - Os sons de chuva e trovão (`clima/sons/`) foram sintetizados para o projeto. Para trocar por gravações reais, mantenha os mesmos nomes de arquivo (Ogg Vorbis).
 - **Vento de tempestade:** na tempestade o vento fica muito forte. Árvores, moitas, flores e grama se curvam na direção do vento e balançam com rajadas fortes, folhas soltas voam pela tela, a chuva cai bem inclinada e um som de vento uivando (`clima/sons/vento_forte.ogg`) entra junto. Tudo é ajustável no nó `Clima`, em **Vento**: `vento_extra_tempestade` (balanço), `forca_rajadas`, `inclinacao_tempestade` (quanto as plantas se deitam), `vento_nas_gotas` (inclinação da chuva) e `folhas_voando` (quantidade de folhas). Os shaders usam as globais `vento_forca`, `vento_inclinacao` e `vento_direcao`; a chuva na água usa `chuva_forca`.
 - Se mudar o relevo, gere de novo `vegetacao/altura_chao.res` com `godot --headless --script res://tools/assar_altura_chao.gd`, para a chuva e o vento continuarem acertando o chão.
+
+## Textura das casas
+
+O nó `MateriaisDasCasas` (`vilarejo/materiais_das_casas.gd`) troca o material liso das casas do vilarejo por `vilarejo/casa_material.gdshader`, mantendo as cores de cada casa:
+
+- **Paredes e empenas:** reboco pintado, com manchas, escorridos de chuva e sujeira perto do chão.
+- **Telhado:** telhas de barro curvas em fileiras, com variação de cor e um pouco de musgo.
+- **Fundação e soleira:** pedra; **chaminé:** tijolos; **porta e testeiras:** tábuas de madeira.
+- **Na chuva:** as casas ficam mais escuras e brilhantes, como se estivessem molhadas.
+
+As janelas continuam com o material que acende à noite. No inspetor do nó, `desgaste` vai de 0 (casa nova) a 1 (bem gasta), e desligar `ativo` volta ao visual liso. Tudo é procedural, sem imagens.
