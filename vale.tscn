@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/Vale do Sol.glb" id="1"]
 [ext_resource type="Terrain3DAssets" path="res://terrain/materiais.tres" id="2"]
@@ -10,6 +10,10 @@
 
 [ext_resource type="PackedScene" path="res://vilarejo/ruas_e_construcoes.tscn" id="7"]
 [ext_resource type="Texture2D" path="res://vilarejo/mapa.png" id="8"]
+[ext_resource type="Script" path="res://ciclo_dia_noite/ciclo_dia_noite.gd" id="9"]
+[ext_resource type="Script" path="res://audio/som_da_agua.gd" id="10"]
+[ext_resource type="Script" path="res://vegetacao/vento_nas_plantas.gd" id="11"]
+[ext_resource type="Script" path="res://centro_monstros/centro_monstros.gd" id="12"]
 
 [sub_resource type="BoxShape3D" id="House"]
 size = Vector3(6.53, 3.2, 4.8)
@@ -64,6 +68,20 @@ position = Vector3(6.8, 0.0, 8.4)
 [node name="SeixosDoPomar" parent="." instance=ExtResource("6")]
 position = Vector3(-7.5, 0.0, -1.0)
 
+[node name="CicloDiaNoite" type="Node3D" parent="."]
+script = ExtResource("9")
+
+[node name="VentoNasPlantas" type="Node" parent="."]
+script = ExtResource("11")
+
+[node name="SomDasAguas" type="Node3D" parent="."]
+script = ExtResource("10")
+
+[node name="CentroDosMonstros" type="Node3D" parent="."]
+position = Vector3(-6, -0.03, 21)
+rotation = Vector3(0, 1.5707964, 0)
+script = ExtResource("12")
+
 [node name="ColisoesDaCasa" type="StaticBody3D" parent="."]
 
 [node name="Casa" type="CollisionShape3D" parent="ColisoesDaCasa"]
@@ -107,7 +125,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 22.0
 offset_top = -56.0
-offset_right = 450.0
+offset_right = 1100.0
 offset_bottom = -20.0
 theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.11, 0.08, 0.88)

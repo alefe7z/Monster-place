@@ -42,6 +42,8 @@ const FIELDS := [
 	Rect2(29, 24, 11, 12), Rect2(44, 27, 13, 10),
 	Rect2(-26, 29, 12, 8), Rect2(50, -16, 10, 8), Rect2(5, 28, 9, 9)
 ]
+# Centro dos Monstros: centro (X, Z), tamanho do terreno aplainado (X, Z) e altura do piso.
+const CENTRO_MONSTROS := [Vector2(-6.0, 21.0), Vector2(7.6, 8.6), 0.0]
 const PLAZA := Vector2(-15, 8)
 const MILL := Vector2(44, -30)
 const BRIDGE_Z := 11.25
@@ -94,6 +96,11 @@ static func height(x: float, y: float) -> float:
 		var pad := 1.0 - smoothstep(0.20, 1.45, maxf(d.x, d.y))
 		if pad > 0.0:
 			h = lerpf(h, base_height(center.x, -center.y), pad)
+	var centro: Vector2 = CENTRO_MONSTROS[0]
+	var lado := (Vector2(x, z) - centro).abs() - Vector2(CENTRO_MONSTROS[1]) * 0.5
+	var assento := 1.0 - smoothstep(0.0, 2.2, maxf(lado.x, lado.y))
+	if assento > 0.0:
+		h = lerpf(h, float(CENTRO_MONSTROS[2]), assento)
 	return h
 
 static func base_height(x: float, y: float) -> float:
@@ -123,6 +130,9 @@ static func under_house(x: float, y: float) -> bool:
 		var gap := (position - center).abs() - Vector2(float(house[1]), float(house[2])) * 0.5
 		if maxf(gap.x, gap.y) < 0.32:
 			return true
+	var lado_centro := (position - Vector2(CENTRO_MONSTROS[0])).abs() - Vector2(CENTRO_MONSTROS[1]) * 0.5
+	if maxf(lado_centro.x, lado_centro.y) < 0.6:
+		return true
 	for field in FIELDS:
 		if field.has_point(position):
 			return true

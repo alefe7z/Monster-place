@@ -37,7 +37,7 @@ func _set_exploration(active: bool) -> void:
 	camera.make_current()
 	terrain.set_camera(camera)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if active else Input.MOUSE_MODE_VISIBLE
-	shortcut.text = "WASD  Caminhar    ·    M  Mapa    ·    Esc  Vista" if active else "Tab  Explorar o vilarejo    ·    M  Mapa"
+	shortcut.text = "WASD  Caminhar    ·    E  Portas    ·    M  Mapa    ·    N  Dia/Noite    ·    T  Acelerar    ·    Esc  Vista" if active else "Tab  Explorar o vilarejo    ·    M  Mapa    ·    N  Dia/Noite    ·    T  Acelerar"
 
 func _toggle_map() -> void:
 	if not map_overlay.visible:

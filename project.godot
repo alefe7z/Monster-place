@@ -28,3 +28,10 @@ enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg", "res://addons/pr
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/quality/msaa_3d=1
+
+[shader_globals]
+
+vento_forca={
+"type": "float",
+"value": 1.0
+}
