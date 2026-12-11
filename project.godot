@@ -35,3 +35,15 @@ vento_forca={
 "type": "float",
 "value": 1.0
 }
+chuva_forca={
+"type": "float",
+"value": 0.0
+}
+vento_inclinacao={
+"type": "float",
+"value": 0.0
+}
+vento_direcao={
+"type": "vec2",
+"value": Vector2(0.85, 0.53)
+}

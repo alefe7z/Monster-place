@@ -50,6 +50,12 @@ var _rapido := false
 var noite := 0.0
 var crepusculo := 0.0
 
+# Clima (definido pelo nó Clima): 0 = céu limpo, 1 = tempestade.
+var nublado := 0.0
+var relampago := 0.0
+var dir_relampago := Vector3(0.3, 0.5, -0.8)
+var texto_clima := ""
+
 
 func _ready() -> void:
 	var mundo := get_node_or_null(mundo_anime)
@@ -194,8 +200,8 @@ func _atualizar() -> void:
 	crepusculo = (1.0 - smoothstep(0.02, 0.36, absf(s.y + 0.03))) * (1.0 - noite * 0.65)
 
 	# Luz direcional: sol de dia, luar à noite. A troca acontece com as duas quase apagadas.
-	var energia_sol := 0.76 * smoothstep(-0.03, 0.16, s.y)
-	var energia_lua := 0.46 * noite * smoothstep(-0.02, 0.14, m.y)
+	var energia_sol := 0.76 * smoothstep(-0.03, 0.16, s.y) * lerpf(1.0, 0.16, nublado)
+	var energia_lua := 0.46 * noite * smoothstep(-0.02, 0.14, m.y) * lerpf(1.0, 0.08, nublado)
 	var cor_sol := Color(1.0, 0.96, 0.88).lerp(Color(1.0, 0.56, 0.32), crepusculo)
 	if energia_sol >= energia_lua:
 		_apontar_luz(s)
@@ -212,39 +218,54 @@ func _atualizar() -> void:
 	_ceu.set_shader_parameter("dir_lua", m)
 	_ceu.set_shader_parameter("noite", noite)
 	_ceu.set_shader_parameter("crepusculo", crepusculo)
+	_ceu.set_shader_parameter("chuva", nublado)
+	_ceu.set_shader_parameter("relampago", relampago)
+	_ceu.set_shader_parameter("dir_relampago", dir_relampago)
 
 	# Ambiente, exposição, brilho e neblina
 	var amb_dia := Color(0.62, 0.74, 0.92)
 	var amb_tarde := Color(0.80, 0.62, 0.66)
 	var amb_noite := Color(0.30, 0.37, 0.62)
-	_env.ambient_light_color = amb_dia.lerp(amb_tarde, crepusculo).lerp(amb_noite, noite)
-	_env.ambient_light_energy = lerpf(0.62, 0.80, noite)
+	var amb := amb_dia.lerp(amb_tarde, crepusculo).lerp(amb_noite, noite)
+	# Céu fechado: a luz vem difusa de todos os lados, cinza-azulada.
+	var amb_chuva := Color(0.56, 0.61, 0.70).lerp(Color(0.24, 0.28, 0.40), noite)
+	amb = amb.lerp(amb_chuva, nublado * 0.85).lerp(Color(0.80, 0.86, 1.0), clampf(relampago, 0.0, 1.0))
+	_env.ambient_light_color = amb
+	_env.ambient_light_energy = lerpf(0.62, 0.80, noite) * lerpf(1.0, 1.12 - noite * 0.3, nublado) + relampago * 2.6
 	_env.tonemap_exposure = lerpf(0.82, 1.05, noite)
-	_env.adjustment_saturation = lerpf(1.14, 1.0, noite)
-	_env.adjustment_contrast = lerpf(1.15, 1.08, noite)
+	_env.adjustment_saturation = lerpf(1.14, 1.0, noite) * lerpf(1.0, 0.74, nublado)
+	_env.adjustment_contrast = lerpf(1.15, 1.08, noite) * lerpf(1.0, 0.95, nublado)
 	_env.glow_bloom = lerpf(0.06, 0.10, noite)
 	_env.glow_intensity = lerpf(0.8, 1.25, noite)
 	_env.glow_hdr_threshold = lerpf(1.05, 0.75, noite)
 	var neblina_dia := Color("#9DB6E2")
 	var neblina_tarde := Color("#E6A592")
 	var neblina_noite := Color("#1A2B5C")
-	_env.fog_light_color = neblina_dia.lerp(neblina_tarde, crepusculo).lerp(neblina_noite, noite)
-	_env.fog_depth_begin = lerpf(55.0, 38.0, noite)
-	_env.fog_depth_end = lerpf(315.0, 250.0, noite)
+	var neblina := neblina_dia.lerp(neblina_tarde, crepusculo).lerp(neblina_noite, noite)
+	# Cortina de chuva: o fundo some numa névoa cinza, mais perto na tempestade.
+	var neblina_chuva := Color(0.55, 0.59, 0.65).lerp(Color(0.10, 0.12, 0.17), noite)
+	_env.fog_light_color = neblina.lerp(neblina_chuva, nublado).lerp(Color(0.7, 0.75, 0.9), relampago * 0.6)
+	_env.fog_depth_begin = lerpf(lerpf(55.0, 38.0, noite), 4.0, nublado)
+	_env.fog_depth_end = lerpf(lerpf(315.0, 250.0, noite), 95.0, nublado)
 
 	# Água: o reflexo do céu acompanha a hora
 	if _agua:
 		var reflexo := Color(0.75, 0.92, 1.0).lerp(Color(1.0, 0.72, 0.62), crepusculo).lerp(Color(0.16, 0.25, 0.50), noite)
+		reflexo = reflexo.lerp(Color(0.55, 0.60, 0.66).lerp(Color(0.12, 0.15, 0.22), noite), nublado * 0.8)
 		_agua.set_shader_parameter("sky_tint", reflexo)
 		_agua.set_shader_parameter("shallow_color", Color(0.38, 0.82, 0.88).lerp(Color(0.14, 0.34, 0.52), noite))
 		_agua.set_shader_parameter("deep_color", Color(0.06, 0.34, 0.60).lerp(Color(0.02, 0.08, 0.22), noite))
 
 	if _grama:
 		var tom := Color(1, 1, 1).lerp(Color(0.92, 0.74, 0.70), crepusculo).lerp(Color(0.26, 0.36, 0.54), noite)
+		# Grama molhada e sem sol direto: mais escura e menos amarela.
+		tom = tom.lerp(tom * Color(0.70, 0.78, 0.80), nublado)
+		tom = tom.lerp(Color(0.85, 0.9, 1.0), relampago * 0.5)
 		_grama.set_shader_parameter("tom_luz", tom)
 
 	# Luzes do vilarejo: acendem no fim da tarde, com pequeno atraso entre elas
-	var acesas := smoothstep(0.25, 0.75, noite)
+	# Na tempestade o dia escurece e as casas acendem as luzes mais cedo.
+	var acesas := maxf(smoothstep(0.25, 0.75, noite), smoothstep(0.55, 0.95, nublado) * 0.7)
 	for material in _materiais_janela:
 		material.emission_energy_multiplier = acesas * float(material.get_meta("forca", 1.0))
 	for material in _materiais_lampada:
@@ -253,7 +274,7 @@ func _atualizar() -> void:
 		_luzes[i].light_energy = _energia_luzes[i] * acesas
 		_luzes[i].visible = acesas > 0.01
 
-	var vagalumes := smoothstep(0.55, 0.95, noite)
+	var vagalumes := smoothstep(0.55, 0.95, noite) * (1.0 - smoothstep(0.05, 0.3, nublado))
 	if _material_vagalume:
 		_material_vagalume.albedo_color.a = vagalumes
 	for emissor in _vagalumes:
@@ -268,7 +289,7 @@ func _atualizar() -> void:
 		var h := int(hora)
 		var mi := int((hora - h) * 60.0)
 		var periodo := "Noite" if noite > 0.6 else ("Entardecer" if hora >= 12.0 and crepusculo > 0.3 else ("Amanhecer" if crepusculo > 0.3 else "Dia"))
-		_relogio.text = "%02d:%02d  ·  %s%s" % [h, mi, periodo, "  ·  ▶▶" if (_rapido or _destino >= 0.0) else ""]
+		_relogio.text = "%02d:%02d  ·  %s%s%s" % [h, mi, periodo, ("  ·  " + texto_clima) if texto_clima != "" else "", "  ·  ▶▶" if (_rapido or _destino >= 0.0) else ""]
 
 
 func _apontar_luz(para: Vector3) -> void:

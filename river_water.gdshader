@@ -36,6 +36,9 @@ uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 
 varying vec3 world_pos;
 
+// Chuva: anéis que se abrem na superfície (0 = sem chuva, 1 = tempestade).
+global uniform float chuva_forca;
+
 // ---------------------------------------------------------- Ruído
 vec2 hash2(vec2 p) {
 	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
@@ -106,6 +109,22 @@ void fragment() {
 	float hx = ripple_height(p + vec2(e, 0.0), t);
 	float hz = ripple_height(p + vec2(0.0, e), t);
 	vec2 grad = vec2(hx - h0, hz - h0) / e * ripple_strength * 0.14;
+	if (chuva_forca > 0.001) {
+		// Duas camadas de células; em cada uma, um anel nasce em hora aleatória e abre.
+		for (int camada = 0; camada < 2; camada++) {
+			vec2 rp = world_pos.xz * 1.7 + vec2(float(camada) * 0.37, float(camada) * 0.61);
+			vec2 celula = floor(rp);
+			vec2 sorte = hash2(celula + float(camada) * 13.0) * 0.5 + 0.5;
+			if (sorte.y > 0.25 + 0.75 * chuva_forca) {
+				continue;
+			}
+			vec2 f = fract(rp) - 0.5 - (sorte - 0.5) * 0.4;
+			float r = length(f);
+			float fase = fract(TIME * (0.9 + sorte.x * 0.6) + sorte.y * 7.0);
+			float onda = sin((r - fase * 0.45) * 55.0) * smoothstep(0.08, 0.0, abs(r - fase * 0.45)) * (1.0 - fase);
+			grad += (f / max(r, 0.001)) * onda * 0.9 * chuva_forca;
+		}
+	}
 	vec3 nmap = normalize(vec3(-grad.x, -grad.y, 1.0));
 	NORMAL_MAP = nmap * 0.5 + 0.5;
 	NORMAL_MAP_DEPTH = 1.0;

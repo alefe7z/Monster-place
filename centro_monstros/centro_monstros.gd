@@ -274,7 +274,8 @@ func _liberar_area() -> void:
 
 func _process(_delta: float) -> void:
 	var noite := float(_ciclo.get("noite")) if _ciclo else 0.0
-	var acesas := smoothstep(0.25, 0.75, noite)
+	var nublado := float(_ciclo.get("nublado")) if _ciclo and _ciclo.get("nublado") != null else 0.0
+	var acesas := maxf(smoothstep(0.25, 0.75, noite), smoothstep(0.55, 0.95, nublado) * 0.7)
 	_material.set_shader_parameter("energia_brilho", acesas * 0.95)
 	if _vidro:
 		_vidro.emission_energy_multiplier = acesas * 0.35

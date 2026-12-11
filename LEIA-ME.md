@@ -52,3 +52,14 @@ O shader descobre quanto cada ponto está acima do chão pelo mapa `vegetacao/al
 - **Interior:** dá para entrar; a escada tem rampa invisível e o salão tem piso e colisão.
 - **Luz:** os vidros da fachada acendem no fim da tarde junto com as janelas do vilarejo, há uma lâmpada quente na entrada e luz interna sempre acesa. Tudo segue o `CicloDiaNoite`.
 - Observação: o emblema no topo lembra a Poké Ball, marca registrada da Nintendo / The Pokémon Company. Para um projeto de estudo não há problema, mas, se o jogo for publicado, troque por um emblema próprio.
+
+## Chuva e tempestade
+
+- **Tecla C:** começa a chuva leve. Depois de ~70 s ela engrossa e vira tempestade (relâmpagos, trovões e rajadas de vento); ~150 s depois a chuva vai passando e o céu abre. Apertar C de novo pula para a próxima fase. Com `evolucao_automatica` desligado no nó `Clima`, só a tecla C muda a fase.
+- **Visual:** gotas inclinadas pelo vento e respingos no chão (partículas em volta da câmera, `clima/`), anéis de chuva no ribeirão, céu fechado e cinza, neblina que esconde o fundo, grama mais escura e luzes das casas acesas durante a tempestade.
+- **Não chove dentro das casas:** as gotas somem ao tocar o chão, a água ou um telhado. Os telhados vêm de `tools/relevo.gd` (casas, Casa Azul, Centro dos Monstros e moinho).
+- **Relâmpagos:** clarão no céu e na cena; o trovão chega depois, com atraso pela distância (som a 343 m/s).
+- **Som:** chuva leve e forte se misturam conforme a intensidade, no barramento `Chuva` (que envia para `Ambiente`). Debaixo de um teto o som fica abafado.
+- Os sons de chuva e trovão (`clima/sons/`) foram sintetizados para o projeto. Para trocar por gravações reais, mantenha os mesmos nomes de arquivo (Ogg Vorbis).
+- **Vento de tempestade:** na tempestade o vento fica muito forte. Árvores, moitas, flores e grama se curvam na direção do vento e balançam com rajadas fortes, folhas soltas voam pela tela, a chuva cai bem inclinada e um som de vento uivando (`clima/sons/vento_forte.ogg`) entra junto. Tudo é ajustável no nó `Clima`, em **Vento**: `vento_extra_tempestade` (balanço), `forca_rajadas`, `inclinacao_tempestade` (quanto as plantas se deitam), `vento_nas_gotas` (inclinação da chuva) e `folhas_voando` (quantidade de folhas). Os shaders usam as globais `vento_forca`, `vento_inclinacao` e `vento_direcao`; a chuva na água usa `chuva_forca`.
+- Se mudar o relevo, gere de novo `vegetacao/altura_chao.res` com `godot --headless --script res://tools/assar_altura_chao.gd`, para a chuva e o vento continuarem acertando o chão.
